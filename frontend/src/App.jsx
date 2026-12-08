@@ -1,10 +1,12 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import NavBar from './components/NavBar';
 import ProtectedRoute from './components/ProtectedRoute';
 import BookAppointmentPage from './pages/BookAppointmentPage';
-import DoctorPanel from './pages/DoctorPanel';
 import LoginPage from './pages/LoginPage';
 import MyAppointmentsPage from './pages/MyAppointmentsPage';
+
+const DoctorPanel = lazy(() => import('./pages/DoctorPanel'));
 
 function App() {
   return (
@@ -33,7 +35,9 @@ function App() {
             path="/doctor"
             element={
               <ProtectedRoute allowedRoles={['doctor']}>
-                <DoctorPanel />
+                <Suspense fallback={<div className="loading-text">Loading doctor tools...</div>}>
+                  <DoctorPanel />
+                </Suspense>
               </ProtectedRoute>
             }
           />
